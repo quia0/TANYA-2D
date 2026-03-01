@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package internalpage;
 
 import admin.admindashboard;
@@ -20,9 +16,7 @@ import mainpage.login;
  */
 public class admindash extends javax.swing.JFrame {
 
-    /**
-     * Creates new form loginpage
-     */
+  
    public admindash() {
          initComponents();
     
@@ -79,6 +73,7 @@ public class admindash extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
+        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -160,10 +155,24 @@ public class admindash extends javax.swing.JFrame {
                 "User Id", "User Name", "Email", "Role", "Status"
             }
         ));
+        jTable2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable2MouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(jTable2);
 
         mainpanel.add(jScrollPane2);
         jScrollPane2.setBounds(260, 100, 530, 402);
+
+        jButton4.setText("Approved");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+        mainpanel.add(jButton4);
+        jButton4.setBounds(820, 170, 110, 40);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -183,13 +192,16 @@ public class admindash extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void homeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeActionPerformed
-       landpage lg = new landpage();
+       admindash lg = new admindash();
         lg.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
+        ShopPage shopPage = new ShopPage();
+        shopPage.setVisible(true);
+        
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -204,6 +216,58 @@ public class admindash extends javax.swing.JFrame {
         ad.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+        int rowIndex = jTable2.getSelectedRow();
+    
+    if (rowIndex == -1) {
+        JOptionPane.showMessageDialog(this, "Palihog pagpili og user sa table!");
+        return;
+    }
+    
+    // Kuhaon ang ID sa user gikan sa Column 0 (User ID)
+    String id = jTable2.getModel().getValueAt(rowIndex, 0).toString();
+    
+    int confirm = JOptionPane.showConfirmDialog(this, "Sigurado ka nga i-approve nimo kini nga user?", "Confirmation", JOptionPane.YES_NO_OPTION);
+    
+    if (confirm == JOptionPane.YES_OPTION) {
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            // SQL para ma-update ang status
+            String sql = "UPDATE tbl_register SET status = 'Approved' WHERE us_id = '" + id + "'";
+            Statement stmt = conn.createStatement();
+            
+            int rowsUpdated = stmt.executeUpdate(sql);
+            
+            if (rowsUpdated > 0) {
+                JOptionPane.showMessageDialog(this, "User successfully approved!");
+                loadUserData(); // I-refresh ang table para makita ang bag-ong status
+            }
+            
+            stmt.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error updating status: " + e.getMessage());
+        }
+    }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jTable2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable2MouseClicked
+        // TODO add your handling code here:
+        int rowIndex = jTable2.getSelectedRow();
+    
+    if (rowIndex != -1) {
+        // Kuhaon nato ang value sa Column 0 (User ID)
+        // Siguroha nga ang Column 0 sa imong table mao gyud ang ID
+        String id = jTable2.getModel().getValueAt(rowIndex, 0).toString();
+        
+        // I-save nato sa variable nga 'selectedUserId' (nga imong gi-declare sa ubos)
+        selectedUserId = Integer.parseInt(id);
+        
+        // (Optional) Pwede nimo i-print sa console para makita nimo kung sakto ba
+        System.out.println("Selected User ID: " + selectedUserId);
+    }
+    }//GEN-LAST:event_jTable2MouseClicked
+    int selectedUserId = -1;
     /**
      * @param args the command line arguments
      */
@@ -247,6 +311,7 @@ public class admindash extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;

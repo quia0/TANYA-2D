@@ -110,7 +110,38 @@ public class config {
             System.out.println("Error getting data: " + e.getMessage());
             return null;
         }
+    }// Method para sa Update Records
+public void updateRecord(String sql, Object... values) {
+    try (java.sql.Connection conn = this.connectDB(); // Siguroha nga husto ang imong connection method name
+         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+
+        // I-loop ang mga values para i-set sa PreparedStatement
+        for (int i = 0; i < values.length; i++) {
+            pst.setObject(i + 1, values[i]);
+        }
+
+        pst.executeUpdate();
+        System.out.println("Record updated successfully!");
+    } catch (java.sql.SQLException e) {
+        System.out.println("Error updating record: " + e.getMessage());
     }
+}
+
+// Method para sa Delete Records
+public void deleteRecord(String sql, Object... values) {
+    try (java.sql.Connection conn = this.connectDB(); 
+         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+
+        for (int i = 0; i < values.length; i++) {
+            pst.setObject(i + 1, values[i]);
+        }
+
+        pst.executeUpdate();
+        System.out.println("Record deleted successfully!");
+    } catch (java.sql.SQLException e) {
+        System.out.println("Error deleting record: " + e.getMessage());
+    }
+}
  
 
     

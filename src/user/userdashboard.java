@@ -5,6 +5,7 @@
  */
 package user;
 
+import internalpage.flowers;
 import mainpage.login;
 
 /**
@@ -18,6 +19,8 @@ public class userdashboard extends javax.swing.JFrame {
      */
     public userdashboard() {
         initComponents();
+        this.setSize(1070, 650); 
+        this.setLocationRelativeTo(null);
     }
 
     /**
@@ -53,7 +56,6 @@ public class userdashboard extends javax.swing.JFrame {
         getContentPane().setLayout(null);
 
         mainpanel.setBackground(new java.awt.Color(255, 153, 153));
-        mainpanel.setLayout(null);
 
         jPanel1.setBackground(new java.awt.Color(255, 204, 204));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -84,9 +86,6 @@ public class userdashboard extends javax.swing.JFrame {
         jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Untitled_design__7_-removebg-preview.png"))); // NOI18N
         jPanel1.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 140, 140));
 
-        mainpanel.add(jPanel1);
-        jPanel1.setBounds(0, 0, 310, 650);
-
         jPanel2.setBackground(new java.awt.Color(204, 204, 255));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -106,18 +105,11 @@ public class userdashboard extends javax.swing.JFrame {
         });
         jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 30, 230, 30));
 
-        mainpanel.add(jPanel2);
-        jPanel2.setBounds(240, 0, 830, 90);
-
         jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel2.setText("Name:");
-        mainpanel.add(jLabel2);
-        jLabel2.setBounds(330, 220, 110, 20);
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel5.setText("Email:");
-        mainpanel.add(jLabel5);
-        jLabel5.setBounds(330, 260, 110, 20);
 
         jButton5.setBackground(new java.awt.Color(255, 204, 204));
         jButton5.addActionListener(new java.awt.event.ActionListener() {
@@ -125,8 +117,6 @@ public class userdashboard extends javax.swing.JFrame {
                 jButton5ActionPerformed(evt);
             }
         });
-        mainpanel.add(jButton5);
-        jButton5.setBounds(410, 250, 170, 30);
 
         jButton4.setBackground(new java.awt.Color(255, 204, 204));
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -134,8 +124,6 @@ public class userdashboard extends javax.swing.JFrame {
                 jButton4ActionPerformed(evt);
             }
         });
-        mainpanel.add(jButton4);
-        jButton4.setBounds(410, 170, 170, 30);
 
         jButton2.setBackground(new java.awt.Color(255, 204, 204));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -143,13 +131,9 @@ public class userdashboard extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        mainpanel.add(jButton2);
-        jButton2.setBounds(410, 210, 170, 30);
 
         jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel4.setText("User ID:");
-        mainpanel.add(jLabel4);
-        jLabel4.setBounds(330, 180, 110, 20);
 
         jPanel3.setBackground(new java.awt.Color(255, 204, 204));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -170,9 +154,6 @@ public class userdashboard extends javax.swing.JFrame {
         });
         jPanel3.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 160, 130, 30));
 
-        mainpanel.add(jPanel3);
-        jPanel3.setBounds(810, 100, 250, 200);
-
         jButton6.setBackground(new java.awt.Color(255, 204, 204));
         jButton6.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         jButton6.setText("LOG OUT");
@@ -181,12 +162,72 @@ public class userdashboard extends javax.swing.JFrame {
                 jButton6ActionPerformed(evt);
             }
         });
-        mainpanel.add(jButton6);
-        jButton6.setBounds(890, 570, 130, 30);
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sige.jpg"))); // NOI18N
-        mainpanel.add(jLabel1);
-        jLabel1.setBounds(100, 90, 980, 560);
+
+        javax.swing.GroupLayout mainpanelLayout = new javax.swing.GroupLayout(mainpanel);
+        mainpanel.setLayout(mainpanelLayout);
+        mainpanelLayout.setHorizontalGroup(
+            mainpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addGroup(mainpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(mainpanelLayout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(230, 230, 230)
+                .addGroup(mainpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(mainpanelLayout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(410, 410, 410)
+                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(410, 410, 410)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(100, 100, 100)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 980, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(240, 240, 240)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 830, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        mainpanelLayout.setVerticalGroup(
+            mainpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(180, 180, 180)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addGroup(mainpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(mainpanelLayout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(20, 20, 20)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(100, 100, 100)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(270, 270, 270)
+                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(250, 250, 250)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(mainpanelLayout.createSequentialGroup()
+                .addGap(90, 90, 90)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 560, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
 
         getContentPane().add(mainpanel);
         mainpanel.setBounds(-4, -1, 1070, 650);
@@ -203,6 +244,9 @@ public class userdashboard extends javax.swing.JFrame {
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         // TODO add your handling code here:
+        flowers Flowers = new flowers();
+        Flowers.setVisible(true);
+        
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
