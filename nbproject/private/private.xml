@@ -3,14 +3,22 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/internalpage/landpage.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/admin/admindashboard.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/internalpage/registerpage.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/mainpage/login.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/internalpage/admindash.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/admin/apfs.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/user/upfs.java</file>
-            <file>file:/C:/Users/LAGARBE/Documents/NetBeansProjects/anyaHMBapp/src/user/userdashboard.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/CartItem.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/admin/apfs.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/user/upfs.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/ShopPage.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/CartPage.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/user/userdashboard.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/config/UserSession.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/config/DatabaseConnection.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/admindash.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/config/config.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/registerpage.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/landpage.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/mainpage/login.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/admin/admindashboard.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/flowers.java</file>
+            <file>file:/C:/Users/aldre/OneDrive/Desktop/anya/TANYA-2D/src/internalpage/payment.java</file>
         </group>
     </open-files>
 </project-private>

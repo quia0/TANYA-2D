@@ -14,12 +14,14 @@ import javax.swing.border.EmptyBorder;
 
 public class CartPage extends javax.swing.JFrame {
 
+    // Kani nga list mao ang sudlanan sa atong items para mapasa sa payment
+    java.util.List<CartItem> localCartList;
     double grandTotal = 0;
-    private JButton btnPlaceOrder; // Manual button declaration
+    private JButton btnPlaceOrder; 
 
     public CartPage() {
         initComponents();
-        initManualButton(); // Tawgon nato ang pag-setup sa button
+        initManualButton(); 
     }
 
     private void initManualButton() {
@@ -27,23 +29,27 @@ public class CartPage extends javax.swing.JFrame {
         btnPlaceOrder.setBackground(new java.awt.Color(0, 153, 51)); // Green
         btnPlaceOrder.setForeground(java.awt.Color.WHITE);
         btnPlaceOrder.setFont(new java.awt.Font("Tahoma", 1, 14));
-        btnPlaceOrder.setAlignmentX(CENTER_ALIGNMENT); // Para tunga sa BoxLayout
+        btnPlaceOrder.setAlignmentX(CENTER_ALIGNMENT); 
         btnPlaceOrder.setMaximumSize(new Dimension(300, 50));
 
-        // LOGIC: Inig click, moadto sa TransactionPage
+        // LOGIC: Inig click, moadto sa payment window
         btnPlaceOrder.addActionListener(e -> {
-            if (grandTotal <= 0) {
+            if (grandTotal <= 0 || localCartList == null || localCartList.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Empty pa imong cart!");
             } else {
-                TransactionPage tp = new TransactionPage();
-                tp.setTotal(grandTotal); // Kinahanglan naay setTotal method sa TransactionPage
-                tp.setVisible(true);
-                this.dispose();
+                // SAKTONG PAG-TAWAG SA PAYMENT FRAME:
+                payment p = new payment();
+                p.setData(localCartList, grandTotal); // I-pasa ang listahan ug total
+                p.setVisible(true);
+                this.dispose(); // I-close ang CartPage
             }
         });
     }
 
     public void loadCart(List<CartItem> items) {
+        // I-save nato ang nadawat nga items sa atong local variable
+        this.localCartList = items; 
+        
         cartMainPanel.removeAll();
         grandTotal = 0;
 
@@ -53,23 +59,16 @@ public class CartPage extends javax.swing.JFrame {
             row.setBorder(new EmptyBorder(10, 10, 10, 10));
             row.setMaximumSize(new Dimension(800, 100));
 
-         
             JLabel picLabel = new JLabel();
             picLabel.setPreferredSize(new Dimension(80, 80));
             try {
                 ImageIcon icon = null;
-                
-                // Check kung ang path kay internal resource or external file
-                if (item.imgPath.startsWith("/images")) {
+                if (item.imgPath != null && item.imgPath.startsWith("/images")) {
                     java.net.URL imgURL = getClass().getResource(item.imgPath);
-                    if (imgURL != null) {
-                        icon = new ImageIcon(imgURL);
-                    }
-                } else {
+                    if (imgURL != null) icon = new ImageIcon(imgURL);
+                } else if (item.imgPath != null) {
                     java.io.File file = new java.io.File(item.imgPath);
-                    if (file.exists()) {
-                        icon = new ImageIcon(item.imgPath);
-                    }
+                    if (file.exists()) icon = new ImageIcon(item.imgPath);
                 }
 
                 if (icon != null) {
@@ -83,7 +82,7 @@ public class CartPage extends javax.swing.JFrame {
             }
 
             JLabel details = new JLabel("<html><font size='5'><b>" + item.name + "</b></font><br>"
-                    + "<font size='4' color='gray'>Qty: " + item.qty + "</font></html>");
+                    + "<font size='4' color='gray'>Qty: " + item.qty + " @ ₱" + item.price + "</font></html>");
 
             double subtotal = item.price * item.qty;
             grandTotal += subtotal;
@@ -92,7 +91,7 @@ public class CartPage extends javax.swing.JFrame {
             price.setFont(new java.awt.Font("Tahoma", 1, 16));
             price.setForeground(new java.awt.Color(204, 0, 102));
 
-            row.add(picLabel, BorderLayout.WEST); // Diri makita ang image sa left
+            row.add(picLabel, BorderLayout.WEST);
             row.add(details, BorderLayout.CENTER);
             row.add(price, BorderLayout.EAST);
 
@@ -100,7 +99,7 @@ public class CartPage extends javax.swing.JFrame {
             cartMainPanel.add(Box.createVerticalStrut(10));
         }
 
-      
+        // Display sa Grand Total Label
         if (lblTotal != null) {
             lblTotal.setText("GRAND TOTAL: ₱" + String.format("%.2f", grandTotal));
             lblTotal.setAlignmentX(CENTER_ALIGNMENT);
@@ -108,13 +107,11 @@ public class CartPage extends javax.swing.JFrame {
         }
 
         cartMainPanel.add(Box.createVerticalStrut(20));
-        cartMainPanel.add(btnPlaceOrder); 
+        cartMainPanel.add(btnPlaceOrder);
 
         cartMainPanel.revalidate();
         cartMainPanel.repaint();
     }
-   
-    
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -127,8 +124,6 @@ public class CartPage extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         cartMainPanel.setLayout(new javax.swing.BoxLayout(cartMainPanel, javax.swing.BoxLayout.Y_AXIS));
-
-        lblTotal.setText("jLabel1");
         cartMainPanel.add(lblTotal);
 
         jScrollPane2.setViewportView(cartMainPanel);

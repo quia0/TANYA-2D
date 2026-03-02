@@ -191,7 +191,7 @@ public class ShopPage extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "NAME", "CATEGORY", "PRICE"
+                "ID", "NAME", "PRICE"
             }
         ));
         tblProducts.addMouseListener(new java.awt.event.MouseAdapter() {
