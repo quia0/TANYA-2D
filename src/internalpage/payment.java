@@ -115,11 +115,14 @@ public class payment extends javax.swing.JFrame {
         );
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setBackground(new java.awt.Color(255, 153, 255));
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 153, 255));
         jLabel1.setText(" PAYMENT");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 347, 77));
+        jPanel2.add(txtCash, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 168, 64));
 
         jButton1.setText("CLEAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -127,6 +130,7 @@ public class payment extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 231, -1, -1));
 
         btnpay.setText("PAY");
         btnpay.addActionListener(new java.awt.event.ActionListener() {
@@ -134,68 +138,17 @@ public class payment extends javax.swing.JFrame {
                 btnpayActionPerformed(evt);
             }
         });
+        jPanel2.add(btnpay, new org.netbeans.lib.awtextra.AbsoluteConstraints(57, 392, 234, 69));
 
         jLabel2.setText("TOTAL");
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 128, 75, 30));
 
         lblDisplayTotal.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jPanel2.add(lblDisplayTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 120, 130, 42));
+        jPanel2.add(change, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 285, 168, 56));
 
         jLabel4.setText("CHANGE");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(btnpay, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(52, 52, 52)
-                        .addComponent(lblDisplayTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(change, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtCash, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 168, Short.MAX_VALUE))
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(32, 32, 32)
-                                .addComponent(jLabel4))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(jButton1)))))
-                .addContainerGap(56, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addComponent(lblDisplayTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtCash, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(change, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(34, 34, 34)
-                        .addComponent(jLabel4)))
-                .addGap(51, 51, 51)
-                .addComponent(btnpay, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(32, 32, 32))
-        );
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 308, -1, -1));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -237,37 +190,60 @@ public class payment extends javax.swing.JFrame {
 
     private void btnpayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnpayActionPerformed
         try {
-            // Kuhaon ang total, tangtangon ang comma ug peso sign
-            String totalText = lblDisplayTotal.getText().replace("₱", "").replace(",", "");
-            double totalAmount = Double.parseDouble(totalText);
+        String totalText = lblDisplayTotal.getText().replace("₱", "").replace(",", "");
+        double totalAmount = Double.parseDouble(totalText);
 
-            if (txtCash.getText().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Palihog butangi og Cash!");
-                return;
-            }
-
-            double cashAmount = Double.parseDouble(txtCash.getText());
-
-            if (cashAmount < totalAmount) {
-                JOptionPane.showMessageDialog(this, "Kulang imong kwarta, mego!");
-            } else {
-                double result = cashAmount - totalAmount;
-                String changeText = "₱" + String.format("%.2f", result);
-                change.setText(changeText);
-                printReciept(localCartList, totalAmount, txtCash.getText(), changeText);
-
-                if (localCartList != null) {
-                    printReciept(localCartList, totalAmount, txtCash.getText(), changeText);
-                } else {
-
-                    jTextArea2.setText("No items found, but Total is: " + totalText);
-                }
-
-                JOptionPane.showMessageDialog(this, "Salamat sa pagpalit! Ingon ani imong sukli: " + changeText);
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Invalid input! Numero lang ang ibutang sa Cash.");
+        if (txtCash.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Palihog butangi og Cash!");
+            return;
         }
+
+        double cashAmount = Double.parseDouble(txtCash.getText().trim());
+
+        if (cashAmount < totalAmount) {
+            JOptionPane.showMessageDialog(this, "Kulang imong kwarta, mego!");
+        } else {
+            double result = cashAmount - totalAmount;
+            String changeText = "₱" + String.format("%.2f", result);
+            change.setText(changeText);
+            
+            // I-build ang receipt text
+            StringBuilder sb = new StringBuilder();
+            String date = new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date());
+            sb.append("==========================================\n");
+            sb.append("        TINDAHAN SA BUWAK PATAY          \n");
+            sb.append("          CONTACT: 09603847272           \n");
+            sb.append("==========================================\n");
+            sb.append(" Date: ").append(date).append("\n");
+            sb.append("------------------------------------------\n");
+            sb.append(String.format("%-18s %5s %12s\n", "ITEM", "QTY", "PRICE"));
+            sb.append("------------------------------------------\n");
+            if (localCartList != null) {
+                for (CartItem item : localCartList) {
+                    double itemTotal = item.price * item.qty;
+                    sb.append(String.format("%-18s %5d %12.2f\n",
+                        item.name.length() > 18 ? item.name.substring(0, 15) + "..." : item.name,
+                        item.qty, itemTotal));
+                }
+            }
+            sb.append("------------------------------------------\n");
+            sb.append(String.format("%-24s %12.2f\n", "GRAND TOTAL:", totalAmount));
+            sb.append(String.format("%-24s %12s\n", "CASH:", "₱" + txtCash.getText().trim()));
+            sb.append(String.format("%-24s %12s\n", "CHANGE:", changeText));
+            sb.append("==========================================\n");
+            sb.append("        ✔ PAYMENT SUCCESSFUL!           \n");
+            sb.append("   Salamat sa Pagpalit, balik nyamo!    \n");
+            sb.append("==========================================\n");
+
+            // Buksan ang reciepts frame
+            reciepts receiptFrame = new reciepts();
+            receiptFrame.setReceiptData(sb.toString());
+            receiptFrame.setVisible(true);
+            this.dispose(); // Isara ang payment window
+        }
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Invalid input! Numero lang ang ibutang sa Cash.");
+    }
     }//GEN-LAST:event_btnpayActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
